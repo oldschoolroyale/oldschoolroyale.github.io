@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shohsulton dev — oila uchun mobil ilovalar</title>
-<meta name="description" content="Shohsulton dev — Toshkentdagi mobil ilovalar studiyasi. Bolahavo, Nozik va yangi ilovalar o‘zbek va rus tillarida.">
-<meta name="theme-color" content="#2A3363">
+<title>Onalar va chaqaloqlar uchun ilovalar · Приложения для мам и малышей</title>
+<meta name="description" content="Bolahavo — chaqaloqni ob-havoga qarab kiyintiring. Nozik — ayollar kalendari. Tanlang va yuklab oling.">
+<meta name="theme-color" content="#FDF3E7">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Shohsulton dev — mobil ilovalar · мобильные приложения">
-<meta property="og:description" content="Bolahavo, Nozik va yangi ilovalar o‘zbek va rus tillarida. Bolahavo, Nozik и новые приложения на узбекском и русском.">
+<meta property="og:title" content="Onalar va chaqaloqlar uchun ilovalar · Приложения для мам и малышей">
+<meta property="og:description" content="Bolahavo, Nozik va Telegram bot. Tanlang va yuklab oling · Выбирайте и скачивайте.">
 <meta property="og:image" content="https://oldschoolroyale.github.io/assets/og.png">
 <meta property="og:url" content="https://oldschoolroyale.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,247 +18,141 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#2A3363; --cream:#FDF3E7; --peach:#FBE3C6; --sky:#DCEFF8; --ink:#3D4A57; --muted:#6F7A86;
-    --accent:#E38B1C; --plum:#7A1F5C; --plum-soft:#F5E4EE; --tg:#2AABEE; --bg:#F7F5F2;
-    --r:24px; --shadow:0 10px 30px rgba(42,51,99,.10);
+    --navy:#2A3363; --cream:#FDF3E7; --peach:#FBE3C6; --ink:#3D4A57; --muted:#6F7A86;
+    --accent:#E38B1C; --plum:#7A1F5C; --plum-soft:#F5E4EE; --tg:#2AABEE;
+    --shadow:0 8px 24px rgba(42,51,99,.09);
   }
   *{box-sizing:border-box;min-width:0}
-  html{scroll-behavior:smooth;scroll-padding-top:12px}
-  body{margin:0;font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);
-       -webkit-font-smoothing:antialiased;overflow-x:clip}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+       background:linear-gradient(180deg,var(--cream) 0,#FFF9F2 320px,#F7F5F2 100%);-webkit-font-smoothing:antialiased;overflow-x:clip}
   a{color:inherit}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
   [data-l]{display:none}
   html[lang="uz"] [data-l="uz"], html[lang="ru"] [data-l="ru"]{display:revert}
 
-  .hero{background:radial-gradient(120% 80% at 85% 10%,#4A58A0 0%,var(--navy) 55%,#1F2650 100%);color:#fff;padding-bottom:56px}
-  header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:#fff}
-  .brand img{width:38px;height:38px}
-  .lang{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:4px}
-  .lang button{border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;color:rgba(255,255,255,.75);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
-  .lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
-  .hero-grid{display:grid;gap:34px;align-items:center;padding-top:22px}
-  .hero h1{font-size:clamp(32px,7.5vw,54px);line-height:1.06;margin:0;letter-spacing:-.02em}
-  .hero p.lead{font-size:clamp(16px,4vw,19px);margin:16px 0 0;color:rgba(255,255,255,.85);max-width:32em}
-  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;font-size:15px;
-       padding:13px 20px;border-radius:16px;min-height:50px;border:0;font-family:inherit;transition:transform .15s,filter .15s}
-  .btn:not(.ghost):hover{transform:translateY(-1px);filter:brightness(1.06)}
-  .btn.light{background:#fff;color:var(--navy)}
-  .btn.outline{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-  .facts{display:flex;flex-wrap:wrap;gap:22px 34px;margin-top:34px}
-  .facts b{display:block;font-size:30px;line-height:1;color:#fff}
-  .facts span{font-size:14px;color:rgba(255,255,255,.7);font-weight:600}
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 0 6px}
+  header img{width:36px;height:36px}
+  .lang{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+  .lang button{border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+  .lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
 
-  .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:420px;margin:0 auto;width:100%}
-  .tile{aspect-ratio:1;border-radius:26%;display:grid;place-items:center;box-shadow:0 16px 30px rgba(0,0,0,.25);overflow:hidden}
-  .tile img{width:100%;height:100%;display:block}
-  .tile.tg{background:linear-gradient(160deg,#37AEE2,#1E96C8)}
-  .tile.ghost{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);color:rgba(255,255,255,.8);
-              font-weight:800;font-size:13px;text-align:center;line-height:1.2;padding:8px}
-  .tile.ghost .plus{font-size:30px;line-height:1;display:block;margin-bottom:4px}
-  .tile.soft{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 2px rgba(255,255,255,.10)}
-  .tile:nth-child(3n+2){transform:translateY(-12px)}
+  h1{font-size:clamp(28px,7vw,44px);line-height:1.1;margin:14px 0 6px;color:var(--navy);letter-spacing:-.02em}
+  .sub{margin:0;font-size:17px;color:var(--muted)}
 
-  section{padding:56px 0 8px}
-  h2{font-size:clamp(26px,5.5vw,38px);line-height:1.1;margin:0;color:var(--navy);letter-spacing:-.01em}
-  .intro{margin:10px 0 0;color:var(--muted);max-width:40em;font-size:17px}
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px}
-  .filters button{border:0;font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;background:#fff;color:var(--navy);
-       box-shadow:0 2px 10px rgba(42,51,99,.08);cursor:pointer;min-height:44px}
+  .filters{display:flex;gap:8px;margin:18px 0 14px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none;border:0;font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;background:#fff;color:var(--navy);
+       box-shadow:0 2px 8px rgba(42,51,99,.08);cursor:pointer;min-height:44px}
   .filters button[aria-pressed="true"]{background:var(--navy);color:#fff}
-  .apps{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-  .card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:12px}
+
+  .apps{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+  .card{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:12px}
   .card[hidden]{display:none}
-  .card .top{display:flex;gap:14px;align-items:center}
-  .card .icon{width:60px;height:60px;border-radius:16px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.08)}
-  .card .icon.tg{display:grid;place-items:center;background:linear-gradient(160deg,#37AEE2,#1E96C8)}
-  .card h3{margin:0;font-size:20px;color:var(--navy)}
-  .tag{display:inline-block;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;margin-top:4px}
-  .tag.baby{background:var(--peach);color:#8A4E0B}
-  .tag.mom{background:var(--plum-soft);color:var(--plum)}
-  .card p{margin:0;font-size:15.5px}
-  .status{font-size:13px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:6px}
-  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--st,#3E8E4F)}
-  .status.soon{--st:var(--accent)}
-  .status[hidden]{display:none}
-  .card .btn{margin-top:auto;width:100%}
+  .top{display:flex;gap:14px;align-items:center}
+  .icon{width:64px;height:64px;border-radius:17px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  .icon.tg{display:grid;place-items:center;background:linear-gradient(160deg,#37AEE2,#1E96C8)}
+  h2{margin:0;font-size:20px;color:var(--navy)}
+  .who{font-size:13px;font-weight:800;margin-top:2px}
+  .who.baby{color:#B4640E}
+  .who.mom{color:var(--plum)}
+  .card p{margin:0;font-size:16px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;font-size:16px;
+       padding:14px 18px;border-radius:16px;min-height:52px;border:0;font-family:inherit;margin-top:auto;transition:transform .15s,filter .15s}
+  .btn:not(.wait):hover{transform:translateY(-1px);filter:brightness(1.06)}
+  .btn[hidden]{display:none}
   .btn.play{background:var(--navy);color:#fff}
   .btn.tgb{background:var(--tg);color:#fff}
   .btn.plum{background:var(--plum);color:#fff}
-  .btn.ghost{background:var(--plum-soft);color:var(--plum);cursor:default}
-  .btn[hidden]{display:none}
-  .card.next{background:transparent;box-shadow:inset 0 0 0 2px #D9D4CE;justify-content:center}
-  .card.next h3{display:flex;align-items:center;gap:10px}
-  .card.next .plus{width:44px;height:44px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:26px;flex:none}
+  .btn.wait{background:var(--plum-soft);color:var(--plum)}
+  .card.more{background:transparent;box-shadow:inset 0 0 0 2px #E2DAD0;flex-direction:row;align-items:center}
+  .card.more .plus{width:48px;height:48px;border-radius:14px;background:var(--peach);color:#B4640E;display:grid;place-items:center;font-size:28px;font-weight:800;flex:none}
+  .card.more p{font-size:15.5px;color:var(--muted)}
+  .card.more b{color:var(--navy);display:block}
 
-  .why{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:22px}
-  .why div{background:#fff;border-radius:20px;padding:20px;box-shadow:0 2px 10px rgba(42,51,99,.06)}
-  .why b{display:block;color:var(--navy);font-size:17px;margin-bottom:4px}
-  .why .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
-
-  .contact{margin:56px 0 0;background:var(--navy);color:#fff;border-radius:28px;padding:30px 24px;display:grid;gap:16px}
-  .contact h2{color:#fff}
-  .contact p{margin:10px 0 0;color:rgba(255,255,255,.8)}
-  .contact .btn{word-break:break-all}
-  footer{padding:30px 20px 40px;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+  footer{padding:40px 0 36px;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
   footer a{color:var(--navy);font-weight:700;text-decoration:none}
-  footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}
-
-  @media (min-width:820px){
-    .hero-grid{grid-template-columns:1.1fr .9fr}
-    .contact{grid-template-columns:1.3fr 1fr;align-items:center;padding:40px}
-  }
+  footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
-
-<div class="hero">
-  <div class="wrap">
-    <header>
-      <a class="brand" href="#top" id="top"><img src="assets/logo.svg" alt="">Shohsulton dev</a>
-      <div class="lang" role="group" aria-label="Til / Язык">
-        <button type="button" data-set="uz">UZ</button>
-        <button type="button" data-set="ru">RU</button>
-      </div>
-    </header>
-
-    <div class="hero-grid">
-      <div>
-        <h1>
-          <span data-l="uz">Har kuni yordam beradigan mobil ilovalar</span>
-          <span data-l="ru">Мобильные приложения, которые помогают каждый день</span>
-        </h1>
-        <p class="lead" data-l="uz">Biz Toshkentdagi kichik studiyamiz. Oddiy kundalik vazifalar uchun qulay ilovalar yaratamiz — o‘zbek va rus tillarida. Hozir oila, onalar va chaqaloqlar uchun ilovalarimiz bor, yangilari tayyorlanmoqda.</p>
-        <p class="lead" data-l="ru">Мы небольшая студия из Ташкента. Делаем удобные приложения для простых ежедневных задач — на узбекском и русском. Сейчас у нас приложения для семьи, мам и малышей, а новые уже в работе.</p>
-        <div class="cta">
-          <a class="btn light" href="#apps"><span data-l="uz">Ilovalarimiz</span><span data-l="ru">Наши приложения</span></a>
-          <a class="btn outline" href="#contact"><span data-l="uz">Bog‘lanish</span><span data-l="ru">Связаться</span></a>
-        </div>
-        <div class="facts">
-          <div><b>2</b><span data-l="uz">ilova</span><span data-l="ru">приложения</span></div>
-          <div><b>1</b><span data-l="uz">Telegram bot</span><span data-l="ru">Telegram-бот</span></div>
-          <div><b>UZ · RU</b><span data-l="uz">ona tilingizda</span><span data-l="ru">на родном языке</span></div>
-        </div>
-      </div>
-
-      <div class="wall" aria-hidden="true">
-        <div class="tile soft"></div>
-        <div class="tile"><img src="assets/bolahavo.png" alt=""></div>
-        <div class="tile soft"></div>
-        <div class="tile tg"><svg width="46%" viewBox="0 0 24 24"><path fill="#fff" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13 1.3 11.4c-1-.3-1.1-1 .2-1.5L20.6 2.6c.9-.3 1.6.2 1.3 1.7z"/></svg></div>
-        <div class="tile ghost"><div><span class="plus">+</span><span data-l="uz">Tez kunda</span><span data-l="ru">Скоро</span></div></div>
-        <div class="tile"><img src="assets/nozik.png" alt=""></div>
-        <div class="tile soft"></div>
-        <div class="tile ghost"><div><span class="plus">+</span><span data-l="uz">Yangi g‘oya</span><span data-l="ru">Новая идея</span></div></div>
-        <div class="tile soft"></div>
-      </div>
+<div class="wrap">
+  <header>
+    <img src="assets/logo.svg" alt="">
+    <div class="lang" role="group" aria-label="Til / Язык">
+      <button type="button" data-set="uz">UZ</button>
+      <button type="button" data-set="ru">RU</button>
     </div>
+  </header>
+
+  <h1><span data-l="uz">Onalar uchun qulay ilovalar</span><span data-l="ru">Удобные приложения для мам</span></h1>
+  <p class="sub"><span data-l="uz">Keraklisini tanlang va yuklab oling</span><span data-l="ru">Выбирайте нужное и скачивайте</span></p>
+
+  <div class="filters" role="group" aria-label="Kategoriya / Категория">
+    <button type="button" data-f="all" aria-pressed="true"><span data-l="uz">Hammasi</span><span data-l="ru">Все</span></button>
+    <button type="button" data-f="baby"><span data-l="uz">Chaqaloq uchun</span><span data-l="ru">Для малыша</span></button>
+    <button type="button" data-f="mom"><span data-l="uz">Ona uchun</span><span data-l="ru">Для мамы</span></button>
   </div>
+
+  <main class="apps" id="apps">
+    <article class="card" data-c="baby" id="bolahavo">
+      <div class="top">
+        <img class="icon" src="assets/bolahavo.png" alt="">
+        <div><h2>Bolahavo</h2><div class="who baby"><span data-l="uz">Chaqaloq uchun</span><span data-l="ru">Для малыша</span></div></div>
+      </div>
+      <p data-l="uz">Bugun bolaga nima kiydiraman? Ilova ob-havoga qarab aytib beradi.</p>
+      <p data-l="ru">Как одеть малыша сегодня? Приложение подскажет по погоде.</p>
+      <a class="btn play" href="https://play.google.com/store/apps/details?id=uz.shohsulton.bolahavo" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.6v18.8c0 .5.5.8.9.6l9.6-10-9.6-10c-.4-.2-.9.1-.9.6zm11.9 7.9 2.8-2.9-11.6-6.6 8.8 9.5zm0 3-8.8 9.5 11.6-6.6-2.8-2.9zm3.7-5.4-3 3.1 3 3.1 3.1-1.8c.9-.5.9-1.8 0-2.4l-3.1-2z"/></svg>
+        <span data-l="uz">Yuklab olish</span><span data-l="ru">Скачать</span>
+      </a>
+    </article>
+
+    <article class="card" data-c="baby" id="bot">
+      <div class="top">
+        <div class="icon tg" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#fff" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13 1.3 11.4c-1-.3-1.1-1 .2-1.5L20.6 2.6c.9-.3 1.6.2 1.3 1.7z"/></svg></div>
+        <div><h2><span data-l="uz">Bolahavo bot</span><span data-l="ru">Бот Bolahavo</span></h2><div class="who baby"><span data-l="uz">Chaqaloq uchun · Telegram</span><span data-l="ru">Для малыша · Telegram</span></div></div>
+      </div>
+      <p data-l="uz">Ilovasiz ham bo‘ladi: bot har kuni kiyim bo‘yicha maslahat yuboradi.</p>
+      <p data-l="ru">Можно без приложения: бот каждый день присылает совет, как одеться.</p>
+      <a class="btn tgb" href="https://t.me/baby_wearbot" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13 1.3 11.4c-1-.3-1.1-1 .2-1.5L20.6 2.6c.9-.3 1.6.2 1.3 1.7z"/></svg>
+        <span data-l="uz">Botni ochish</span><span data-l="ru">Открыть бота</span>
+      </a>
+    </article>
+
+    <article class="card" data-c="mom" id="nozik">
+      <div class="top">
+        <img class="icon" src="assets/nozik.png" alt="">
+        <div><h2>Nozik</h2><div class="who mom"><span data-l="uz">Ona uchun</span><span data-l="ru">Для мамы</span></div></div>
+      </div>
+      <p data-l="uz">Ayollar kalendari: hayz, ovulyatsiya va o‘zingizni his qilishingiz bir joyda.</p>
+      <p data-l="ru">Женский календарь: цикл, овуляция и самочувствие в одном месте.</p>
+      <a class="btn plum" id="nozik-play" href="#" target="_blank" rel="noopener" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.6v18.8c0 .5.5.8.9.6l9.6-10-9.6-10c-.4-.2-.9.1-.9.6zm11.9 7.9 2.8-2.9-11.6-6.6 8.8 9.5zm0 3-8.8 9.5 11.6-6.6-2.8-2.9zm3.7-5.4-3 3.1 3 3.1 3.1-1.8c.9-.5.9-1.8 0-2.4l-3.1-2z"/></svg>
+        <span data-l="uz">Yuklab olish</span><span data-l="ru">Скачать</span>
+      </a>
+      <span class="btn wait" id="nozik-soon"><span data-l="uz">Tez kunda Google Play’da</span><span data-l="ru">Скоро в Google Play</span></span>
+    </article>
+
+    <article class="card more" data-c="all">
+      <span class="plus" aria-hidden="true">+</span>
+      <p><b><span data-l="uz">Yangi ilovalar tez kunda</span><span data-l="ru">Скоро новые приложения</span></b>
+        <span data-l="uz">Chiqishi bilan shu yerda paydo bo‘ladi.</span><span data-l="ru">Появятся здесь, как только выйдут.</span></p>
+    </article>
+  </main>
+
+  <footer>
+    <div><span data-l="uz">Savol yoki taklif:</span><span data-l="ru">Вопрос или идея:</span> <a href="mailto:bolahavoadmin@gmail.com">bolahavoadmin@gmail.com</a></div>
+    <div class="links">
+      <a href="https://oldschoolroyale.github.io/bolahavo-legal/" target="_blank" rel="noopener"><span data-l="uz">Bolahavo: maxfiylik</span><span data-l="ru">Bolahavo: конфиденциальность</span></a>
+      <a href="https://oldschoolroyale.github.io/Nozik-legal/uz/privacy.html" target="_blank" rel="noopener" data-l="uz">Nozik: maxfiylik</a>
+      <a href="https://oldschoolroyale.github.io/Nozik-legal/ru/privacy.html" target="_blank" rel="noopener" data-l="ru">Nozik: конфиденциальность</a>
+    </div>
+  </footer>
 </div>
-
-<main class="wrap">
-  <section id="apps">
-    <h2><span data-l="uz">Ilovalarimiz</span><span data-l="ru">Наши приложения</span></h2>
-    <p class="intro" data-l="uz">Har bir ilova bitta aniq vazifani hal qiladi. Ro‘yxat to‘lib boradi.</p>
-    <p class="intro" data-l="ru">Каждое приложение решает одну понятную задачу. Список будет расти.</p>
-
-    <div class="filters" role="group" aria-label="Kategoriya / Категория">
-      <button type="button" data-f="all" aria-pressed="true"><span data-l="uz">Hammasi</span><span data-l="ru">Все</span></button>
-      <button type="button" data-f="baby"><span data-l="uz">Chaqaloqlar uchun</span><span data-l="ru">Для малышей</span></button>
-      <button type="button" data-f="mom"><span data-l="uz">Onalar uchun</span><span data-l="ru">Для мам</span></button>
-    </div>
-
-    <div class="apps">
-      <article class="card" data-c="baby" id="bolahavo">
-        <div class="top">
-          <img class="icon" src="assets/bolahavo.png" alt="Bolahavo">
-          <div><h3>Bolahavo</h3><span class="tag baby"><span data-l="uz">Chaqaloqlar uchun</span><span data-l="ru">Для малышей</span></span></div>
-        </div>
-        <p data-l="uz">Chaqaloqni ob-havoga qarab kiyintiring: shahringiz ob-havosiga ko‘ra kiyimlar ro‘yxati rasm bilan va sayr uchun qulay vaqt.</p>
-        <p data-l="ru">Одевайте малыша по погоде: список одежды с картинками по прогнозу в вашем городе и удобное время для прогулки.</p>
-        <span class="status"><span data-l="uz">Google Play’da mavjud</span><span data-l="ru">Уже в Google Play</span></span>
-        <a class="btn play" href="https://play.google.com/store/apps/details?id=uz.shohsulton.bolahavo" target="_blank" rel="noopener">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.6v18.8c0 .5.5.8.9.6l9.6-10-9.6-10c-.4-.2-.9.1-.9.6zm11.9 7.9 2.8-2.9-11.6-6.6 8.8 9.5zm0 3-8.8 9.5 11.6-6.6-2.8-2.9zm3.7-5.4-3 3.1 3 3.1 3.1-1.8c.9-.5.9-1.8 0-2.4l-3.1-2z"/></svg>
-          <span data-l="uz">Google Play’dan yuklab olish</span><span data-l="ru">Скачать в Google Play</span>
-        </a>
-      </article>
-
-      <article class="card" data-c="mom" id="nozik">
-        <div class="top">
-          <img class="icon" src="assets/nozik.png" alt="Nozik">
-          <div><h3>Nozik</h3><span class="tag mom"><span data-l="uz">Onalar uchun</span><span data-l="ru">Для мам</span></span></div>
-        </div>
-        <p data-l="uz">Ayollar kalendari: keyingi hayz, ovulyatsiya va unumdor kunlar bashorati, o‘zingizni his qilishingiz bo‘yicha kundalik. Internetsiz ham ishlaydi.</p>
-        <p data-l="ru">Женский календарь: прогноз месячных, овуляции и фертильных дней, дневник самочувствия. Работает и без интернета.</p>
-        <span class="status soon" id="nozik-status"><span data-l="uz">Tez kunda Google Play’da</span><span data-l="ru">Скоро в Google Play</span></span>
-        <a class="btn plum" id="nozik-play" href="#" target="_blank" rel="noopener" hidden>
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.6v18.8c0 .5.5.8.9.6l9.6-10-9.6-10c-.4-.2-.9.1-.9.6zm11.9 7.9 2.8-2.9-11.6-6.6 8.8 9.5zm0 3-8.8 9.5 11.6-6.6-2.8-2.9zm3.7-5.4-3 3.1 3 3.1 3.1-1.8c.9-.5.9-1.8 0-2.4l-3.1-2z"/></svg>
-          <span data-l="uz">Google Play’dan yuklab olish</span><span data-l="ru">Скачать в Google Play</span>
-        </a>
-        <span class="btn ghost" id="nozik-soon"><span data-l="uz">Tez kunda</span><span data-l="ru">Скоро</span></span>
-      </article>
-
-      <article class="card" data-c="baby" id="bot">
-        <div class="top">
-          <div class="icon tg" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#fff" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13 1.3 11.4c-1-.3-1.1-1 .2-1.5L20.6 2.6c.9-.3 1.6.2 1.3 1.7z"/></svg></div>
-          <div><h3><span data-l="uz">Bolahavo bot</span><span data-l="ru">Бот Bolahavo</span></h3><span class="tag baby"><span data-l="uz">Chaqaloqlar uchun</span><span data-l="ru">Для малышей</span></span></div>
-        </div>
-        <p data-l="uz">Ilova o‘rnatmasdan: Telegram’da shahringizni yozing, bot har kuni o‘zingiz tanlagan vaqtda chaqaloqqa nima kiydirishni aytib turadi.</p>
-        <p data-l="ru">Без установки приложения: укажите город в Telegram, и бот каждый день в удобное время подскажет, как одеть малыша.</p>
-        <span class="status"><span data-l="uz">Ishlayapti · @baby_wearbot</span><span data-l="ru">Работает · @baby_wearbot</span></span>
-        <a class="btn tgb" href="https://t.me/baby_wearbot" target="_blank" rel="noopener">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13 1.3 11.4c-1-.3-1.1-1 .2-1.5L20.6 2.6c.9-.3 1.6.2 1.3 1.7z"/></svg>
-          <span data-l="uz">Botni ochish</span><span data-l="ru">Открыть бота</span>
-        </a>
-      </article>
-
-      <article class="card next" data-c="all">
-        <h3><span class="plus" aria-hidden="true">+</span><span data-l="uz">Yangi ilovalar tayyorlanmoqda</span><span data-l="ru">Новые приложения в работе</span></h3>
-        <p data-l="uz">Keyingi ilovalarimiz ham kundalik ishlarni osonlashtiradi. Ular chiqishi bilan shu sahifada paydo bo‘ladi.</p>
-        <p data-l="ru">Следующие приложения тоже будут помогать в повседневных делах. Как только они выйдут, появятся на этой странице.</p>
-      </article>
-    </div>
-  </section>
-
-  <section>
-    <h2><span data-l="uz">Qanday ilovalar qilamiz</span><span data-l="ru">Какие приложения мы делаем</span></h2>
-    <div class="why">
-      <div><span class="ic" style="background:var(--peach)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A4E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
-        <b><span data-l="uz">Ona tilingizda</span><span data-l="ru">На родном языке</span></b>
-        <span data-l="uz">Har bir ilova o‘zbek va rus tillarida, mahalliy hayotga moslab yaratiladi.</span><span data-l="ru">Каждое приложение на узбекском и русском, с учётом местной жизни.</span></div>
-      <div><span class="ic" style="background:var(--sky)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A3363" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
-        <b><span data-l="uz">Oddiy va tez</span><span data-l="ru">Просто и быстро</span></b>
-        <span data-l="uz">Bir necha soniyada javob: ortiqcha menyu va murakkab sozlamalarsiz.</span><span data-l="ru">Ответ за пару секунд: без лишних меню и сложных настроек.</span></div>
-      <div><span class="ic" style="background:var(--plum-soft)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A1F5C" stroke-width="2" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
-        <b><span data-l="uz">Ma’lumotlaringizni asraymiz</span><span data-l="ru">Бережём ваши данные</span></b>
-        <span data-l="uz">Faqat ilova ishlashi uchun kerakli ma’lumotlarni olamiz.</span><span data-l="ru">Берём только то, что нужно для работы приложения.</span></div>
-    </div>
-  </section>
-
-  <div class="contact" id="contact">
-    <div>
-      <h2><span data-l="uz">G‘oya yoki savolingiz bormi?</span><span data-l="ru">Есть идея или вопрос?</span></h2>
-      <p data-l="uz">Qanday ilova kerakligini yozing — eng yaxshi g‘oyalar keyingi ilovalarimizga aylanadi.</p>
-      <p data-l="ru">Напишите, какое приложение вам пригодилось бы — лучшие идеи станут нашими следующими приложениями.</p>
-    </div>
-    <div>
-      <a class="btn light" href="mailto:bolahavoadmin@gmail.com">bolahavoadmin@gmail.com</a>
-    </div>
-  </div>
-</main>
-
-<footer>
-  <div class="links">
-    <a href="https://oldschoolroyale.github.io/bolahavo-legal/" target="_blank" rel="noopener"><span data-l="uz">Bolahavo: maxfiylik siyosati</span><span data-l="ru">Bolahavo: конфиденциальность</span></a>
-    <a href="https://oldschoolroyale.github.io/Nozik-legal/uz/privacy.html" target="_blank" rel="noopener" data-l="uz">Nozik: maxfiylik siyosati</a>
-    <a href="https://oldschoolroyale.github.io/Nozik-legal/ru/privacy.html" target="_blank" rel="noopener" data-l="ru">Nozik: конфиденциальность</a>
-  </div>
-  <div>© <span id="y">2026</span> Shohsulton dev · <span data-l="uz">Toshkent</span><span data-l="ru">Ташкент</span></div>
-</footer>
 
 <script>
   // Когда Nozik выйдет в Google Play, впишите сюда ссылку — кнопка «Скачать» включится сама.
@@ -286,16 +180,14 @@
   }
   filterBtns.forEach(b => b.addEventListener("click", () => filter(b.dataset.f)));
   const h = location.hash.slice(1);
-  if (h === "babies") { filter("baby"); document.getElementById("apps").scrollIntoView(); }
-  if (h === "moms") { filter("mom"); document.getElementById("apps").scrollIntoView(); }
+  if (h === "babies") filter("baby");
+  if (h === "moms") filter("mom");
 
   if (NOZIK_PLAY_URL) {
     const a = document.getElementById("nozik-play");
     a.href = NOZIK_PLAY_URL; a.hidden = false;
     document.getElementById("nozik-soon").hidden = true;
-    document.getElementById("nozik-status").hidden = true;
   }
-  document.getElementById("y").textContent = new Date().getFullYear();
 }
 </script>
 </body>
