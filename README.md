@@ -1,12 +1,11 @@
-# Bolahavo · Nozik — лендинг
+# Shohsulton dev — лендинг студии
 
-Одна страница с приложениями для малышей (Bolahavo + Telegram-бот @baby_wearbot) и для мам (Nozik).
-Языки: узбекский (по умолчанию) и русский; переключатель вверху, а `?lang=ru` в ссылке сразу открывает русский.
+Страница студии и всех её приложений: Bolahavo (+ Telegram-бот @baby_wearbot) и Nozik, с местом под новые.
+Языки: узбекский (по умолчанию) и русский; переключатель вверху, `?lang=ru` сразу открывает русский.
 
-Прямые ссылки на разделы (удобно для ответов в Threads):
-- `https://oldschoolroyale.github.io/#babies` — для малышей
-- `https://oldschoolroyale.github.io/#moms` — для мам
+Ссылки для Threads: `https://oldschoolroyale.github.io/#babies` и `#moms` открывают каталог с нужным фильтром.
 
-Когда Nozik выйдет в Google Play: в `index.html` впишите ссылку в `NOZIK_PLAY_URL` — кнопка «Скачать» включится, плашка «Скоро» пропадёт.
+Когда Nozik выйдет в Google Play: в `index.html` впишите ссылку в `NOZIK_PLAY_URL`.
+Новое приложение: скопируйте карточку `<article class="card">` в блоке `.apps`, `data-c` — категория (`baby`, `mom` или новая, плюс кнопка в `.filters`).
 
-Хостинг: GitHub Pages для репозитория `oldschoolroyale.github.io` (публикуется из ветки `main`, корень).
+Хостинг: GitHub Pages, ветка `main`, корень.
