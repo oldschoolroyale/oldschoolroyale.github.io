@@ -9,3 +9,11 @@
 Новое приложение: скопируйте карточку `<article class="card">`, `data-c` — категория (`baby`, `mom` или новая, плюс кнопка в `.filters`).
 
 Хостинг: GitHub Pages, ветка `main`, корень.
+
+## Статистика
+
+Счётчик GoatCounter (без cookies), подключён в `<head>` строкой `data-goatcounter="https://bolahavo.goatcounter.com/count"`.
+Каждая кнопка и ссылка наружу помечена `data-goatcounter-click="…"`: `bolahavo-google-play`, `bolahavo-app-store`,
+`bolahavo-telegram-bot`, `nozik-google-play`, `email`, `privacy-…`. Посещения и клики видны в панели
+https://bolahavo.goatcounter.com (вкладка с событиями). Новая кнопка — добавьте ей такой же атрибут с понятным именем.
+Если код сайта в GoatCounter другой, поменяйте `bolahavo` в той строке.
