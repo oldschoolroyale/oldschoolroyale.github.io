@@ -49,7 +49,12 @@
   .apps{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
   .card{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:12px}
   .card[hidden]{display:none}
-  .top{display:flex;gap:14px;align-items:center}
+  .top{display:flex;gap:14px;align-items:center;text-decoration:none;border-radius:16px}
+  .top .go{margin-left:auto;width:40px;height:40px;border-radius:50%;background:var(--cream);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none;transition:transform .15s}
+  .top:hover .go{transform:translateX(3px)}
+  .more-link{font-size:14.5px;font-weight:800;color:#B4640E;text-decoration:none}
+  .more-link:hover{text-decoration:underline}
+  .more-link.plum-l{color:var(--plum)}
   .icon{width:64px;height:64px;border-radius:17px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.08)}
   .icon.tg{display:grid;place-items:center;background:linear-gradient(160deg,#37AEE2,#1E96C8)}
   h2{margin:0;font-size:20px;color:var(--navy)}
@@ -104,12 +109,14 @@
 
   <main class="apps" id="apps">
     <article class="card" data-c="baby" id="bolahavo">
-      <div class="top">
+      <a class="top" href="bolahavo/" data-keep-lang data-goatcounter-click="hub-to-bolahavo-page" data-goatcounter-title="Главная → страница Bolahavo">
         <img class="icon" src="assets/bolahavo.png" alt="">
         <div><h2>Bolahavo</h2><div class="who baby"><span data-l="uz">Chaqaloq uchun</span><span data-l="ru">Для малыша</span></div></div>
-      </div>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
       <p data-l="uz">Bugun bolaga nima kiydiraman? Ilova yoki Telegram bot ob-havoga qarab aytib beradi.</p>
       <p data-l="ru">Как одеть малыша сегодня? Приложение или Telegram-бот подскажут по погоде.</p>
+      <a class="more-link" href="bolahavo/" data-keep-lang data-goatcounter-click="hub-to-bolahavo-page" data-goatcounter-title="Главная → страница Bolahavo"><span data-l="uz">Batafsil: havo sifati, sayr vaqti, kundalik</span><span data-l="ru">Подробнее: качество воздуха, время прогулки, дневник</span> →</a>
       <div class="stores">
         <a class="btn play" href="https://play.google.com/store/apps/details?id=uz.shohsulton.bolahavo" target="_blank" rel="noopener" data-goatcounter-click="bolahavo-google-play" data-goatcounter-title="Bolahavo → Google Play">
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.6v18.8c0 .5.5.8.9.6l9.6-10-9.6-10c-.4-.2-.9.1-.9.6zm11.9 7.9 2.8-2.9-11.6-6.6 8.8 9.5zm0 3-8.8 9.5 11.6-6.6-2.8-2.9zm3.7-5.4-3 3.1 3 3.1 3.1-1.8c.9-.5.9-1.8 0-2.4l-3.1-2z"/></svg>
@@ -127,17 +134,19 @@
     </article>
 
     <article class="card" data-c="mom" id="nozik">
-      <div class="top">
+      <a class="top" href="nozik/" data-keep-lang data-goatcounter-click="hub-to-nozik-page" data-goatcounter-title="Главная → страница Nozik">
         <img class="icon" src="assets/nozik.png" alt="">
         <div><h2>Nozik</h2><div class="who mom"><span data-l="uz">Ona uchun</span><span data-l="ru">Для мамы</span></div></div>
-      </div>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
       <p data-l="uz">Ayollar kalendari: hayz, ovulyatsiya va o‘zingizni his qilishingiz bir joyda.</p>
       <p data-l="ru">Женский календарь: цикл, овуляция и самочувствие в одном месте.</p>
-      <a class="btn plum" id="nozik-play" href="#" target="_blank" rel="noopener" hidden data-goatcounter-click="nozik-google-play" data-goatcounter-title="Nozik → Google Play">
+      <a class="more-link plum-l" href="nozik/" data-keep-lang data-goatcounter-click="hub-to-nozik-page" data-goatcounter-title="Главная → страница Nozik"><span data-l="uz">Batafsil: prognoz, kundalik, shifokor uchun PDF</span><span data-l="ru">Подробнее: прогноз, дневник, PDF для врача</span> →</a>
+      <a class="btn plum" data-nozik-play href="#" target="_blank" rel="noopener" hidden data-goatcounter-click="nozik-google-play" data-goatcounter-title="Nozik → Google Play">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.6v18.8c0 .5.5.8.9.6l9.6-10-9.6-10c-.4-.2-.9.1-.9.6zm11.9 7.9 2.8-2.9-11.6-6.6 8.8 9.5zm0 3-8.8 9.5 11.6-6.6-2.8-2.9zm3.7-5.4-3 3.1 3 3.1 3.1-1.8c.9-.5.9-1.8 0-2.4l-3.1-2z"/></svg>
         <span data-l="uz">Yuklab olish</span><span data-l="ru">Скачать</span>
       </a>
-      <span class="btn wait" id="nozik-soon"><span data-l="uz">Tez kunda Google Play’da</span><span data-l="ru">Скоро в Google Play</span></span>
+      <span class="btn wait" data-nozik-soon><span data-l="uz">Tez kunda Google Play’da</span><span data-l="ru">Скоро в Google Play</span></span>
     </article>
 
     <article class="card more" data-c="all">
@@ -157,41 +166,21 @@
   </footer>
 </div>
 
+<script src="assets/site.js"></script>
 <script>
-  // Когда Nozik выйдет в Google Play, впишите сюда ссылку — кнопка «Скачать» включится сама.
-  var NOZIK_PLAY_URL = "";
-{
-  const html = document.documentElement;
-  const langBtns = document.querySelectorAll(".lang button");
-  function setLang(l){
-    if (l !== "ru" && l !== "uz") l = "uz";
-    html.lang = l;
-    langBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === l)));
-    try { localStorage.setItem("lang", l); } catch(e){}
-  }
-  let saved = null; try { saved = localStorage.getItem("lang"); } catch(e){}
-  const q = new URLSearchParams(location.search).get("lang");
-  const nav = (navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "uz";
-  setLang(q || saved || nav);
-  langBtns.forEach(b => b.addEventListener("click", () => setLang(b.dataset.set)));
-
-  const filterBtns = document.querySelectorAll(".filters button");
-  const cards = document.querySelectorAll(".apps .card");
-  function filter(f){
-    filterBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
-    cards.forEach(c => { c.hidden = !(f === "all" || c.dataset.c === f || c.dataset.c === "all"); });
-  }
-  filterBtns.forEach(b => b.addEventListener("click", () => filter(b.dataset.f)));
-  const h = location.hash.slice(1);
-  if (h === "babies") filter("baby");
-  if (h === "moms") filter("mom");
-
-  if (NOZIK_PLAY_URL) {
-    const a = document.getElementById("nozik-play");
-    a.href = NOZIK_PLAY_URL; a.hidden = false;
-    document.getElementById("nozik-soon").hidden = true;
-  }
-}
+  // Фильтр категорий на главной (#babies, #moms)
+  (function () {
+    var filterBtns = document.querySelectorAll(".filters button");
+    var cards = document.querySelectorAll(".apps .card");
+    function filter(f) {
+      filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.f === f)); });
+      cards.forEach(function (c) { c.hidden = !(f === "all" || c.dataset.c === f || c.dataset.c === "all"); });
+    }
+    filterBtns.forEach(function (b) { b.addEventListener("click", function () { filter(b.dataset.f); }); });
+    var h = location.hash.slice(1);
+    if (h === "babies") filter("baby");
+    if (h === "moms") filter("mom");
+  })();
 </script>
 </body>
 </html>
