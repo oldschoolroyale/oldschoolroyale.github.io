@@ -35,7 +35,7 @@
 
 ### Метки источников
 
-`?ref=метка` (или `?utm_source=`) в ссылке на лендинг уходит дальше: в Google Play (`referrer`, видно в Play Console) и в бота
+`?ref=метка` (или `?utm_source=`) в ссылке на лендинг уходит дальше: в Google Play (`referrer`, видно в Play Console), в App Store (`ct`, видно в Analytics → Campaigns после 5 установок) и в бота
 (`?start=`, видно в `/stats`). Пример для партнёра: `https://oldschoolroyale.github.io/bolahavo/?ref=p_mamalife`.
 Без метки источник определяется по сайту, откуда пришли (Threads, Instagram), иначе `site`. В App Store метка пока не передаётся:
 нужен provider token из App Store Connect.

@@ -4,7 +4,7 @@ var NOZIK_PLAY_URL = "";
 
 (function () {
   // Метка источника: ?ref= (короткая) или ?utm_source=. Без метки: откуда пришли, иначе site.
-  // Уходит в Google Play (referrer виден в Play Console) и в бота (/stats → «Откуда пришли»).
+  // Уходит в Google Play (referrer виден в Play Console), App Store (кампания) и в бота (/stats → «Откуда пришли»).
   // Партнёру — ссылка ?ref=p_имя, например ?ref=p_mamalife.
   function findSource() {
     var params = new URLSearchParams(location.search);
@@ -23,6 +23,11 @@ var NOZIK_PLAY_URL = "";
     var url = new URL(a.href);
     url.searchParams.set("referrer", "utm_source=" + source + "&utm_medium=landing");
     a.href = url.href;
+  });
+  // App Store: pt — наш номер издателя, ct — метка (до 30 знаков). Видно в App Store Connect → Analytics → Campaigns
+  // после пяти установок по метке.
+  document.querySelectorAll('a[href="https://apps.apple.com/app/id6840331461"]').forEach(function (a) {
+    a.href = "https://apps.apple.com/app/apple-store/id6840331461?pt=129888510&ct=" + source.slice(0, 30) + "&mt=8";
   });
   document.querySelectorAll('a[href="https://t.me/baby_wearbot"]').forEach(function (a) { a.href += "?start=" + botTag; });
 
