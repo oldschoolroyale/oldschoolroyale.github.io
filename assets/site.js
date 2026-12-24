@@ -1,6 +1,4 @@
-// Общий скрипт страниц: язык (uz/ru) и ссылка на Nozik в Google Play.
-// Когда Nozik выйдет в Google Play, впишите сюда ссылку — кнопки «Скачать» появятся на главной и на странице Nozik.
-var NOZIK_PLAY_URL = "";
+// Общий скрипт страниц: метка источника для ссылок в магазины и язык (uz/ru).
 
 (function () {
   // Метка источника: ?ref= (короткая) или ?utm_source=. Без метки: откуда пришли, иначе site.
@@ -51,8 +49,4 @@ var NOZIK_PLAY_URL = "";
   setLang(q || saved || nav);
   btns.forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.set); }); });
 
-  if (NOZIK_PLAY_URL) {
-    document.querySelectorAll("[data-nozik-play]").forEach(function (a) { a.href = NOZIK_PLAY_URL; a.hidden = false; });
-    document.querySelectorAll("[data-nozik-soon]").forEach(function (e) { e.hidden = true; });
-  }
 })();
