@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jajji — chaqaloq kundaligi · Дневник малыша</title>
+<meta name="description" content="Jajji: chaqaloq kundaligi. Ovqatlantirish, uyqu, taglik va sut sogʻish bitta tasmada. Kechasi bir qoʻl bilan qulay, internetsiz ishlaydi. Tez kunda.">
+<meta name="theme-color" content="#F4EEF8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jajji — chaqaloq kundaligi">
+<meta property="og:description" content="Дневник малыша: кормления, сон и подгузники в одном месте. Скоро в Google Play и App Store.">
+<meta property="og:image" content="https://oldschoolroyale.github.io/assets/og-jajji.png">
+<meta property="og:url" content="https://oldschoolroyale.github.io/jajji/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/jajji.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/jajji.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app-page.css">
+<style>
+  :root{--c:#5A3CC4;--accent:#E8527A;--ink:#2B2333;--muted:#6B6276;--bg:#FBF9FD;--soft:#F4EEF8;--line:#D6CAF2;--hero:radial-gradient(120% 80% at 80% 10%,#E6DCFB 0,#F4EEF8 45%,#FBF9FD 100%);--dl:linear-gradient(160deg,#5A3CC4,#7B5BE0);--screen:#FFF8F1}
+  .kid{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .kid img{width:40px;height:40px;border-radius:12px}
+  .kid b{display:block;font-size:14px;color:var(--ink)}
+  .kid small{font-size:11px;font-weight:700;color:var(--muted)}
+  .ev{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 10px;margin-bottom:6px;box-shadow:0 4px 10px rgba(90,60,196,.07)}
+  .ev i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:15px;flex:none}
+  .ev b{font-size:12px;display:block}
+  .ev small{font-size:10.5px;color:var(--muted);font-weight:700}
+  .ev .t{margin-left:auto;font-size:11px;font-weight:800;color:var(--muted)}
+  .f i{background:#FFE4EC}.s i{background:#E6DCFB}.d i{background:#E2F3EA}.p i{background:#FFF0D9}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+  .tiles span{background:var(--c);color:#fff;border-radius:14px;height:52px;display:grid;place-items:center;font-size:20px}
+  .tiles span:nth-child(2){background:#7B5BE0}.tiles span:nth-child(3){background:#2E9E6A}.tiles span:nth-child(4){background:#E8527A}
+  .big{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(80%,240px)}
+  .big span{height:70px;border-radius:20px;display:grid;place-items:center;font-size:28px;color:#fff;box-shadow:0 10px 20px rgba(90,60,196,.25)}
+  .moon{position:absolute;left:10%;top:12%;width:56px;height:56px;border-radius:50%;box-shadow:14px -6px 0 0 #FFE08A;transform:rotate(-20deg)}
+  .langs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .langs span{background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;color:var(--c);box-shadow:0 6px 14px rgba(90,60,196,.12)}
+  .lock{width:84px;height:84px;border-radius:26px;background:linear-gradient(160deg,#7B5BE0,#5A3CC4);display:grid;place-items:center;box-shadow:0 18px 30px rgba(90,60,196,.3)}
+</style>
+<!-- Статистика: GoatCounter (без cookies). Посещения и клики по кнопкам (data-goatcounter-click) видны на bolahavo.goatcounter.com -->
+<script data-goatcounter="https://bolahavo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <nav>
+      <a class="home" href="../" data-keep-lang>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        <span data-l="uz">Barcha ilovalar</span><span data-l="ru">Все приложения</span>
+      </a>
+      <div class="lang" role="group" aria-label="Til / Язык">
+        <button type="button" data-set="uz">UZ</button>
+        <button type="button" data-set="ru">RU</button>
+      </div>
+    </nav>
+    <div class="hero">
+      <div>
+        <div class="brand">
+          <img src="../assets/jajji.png" alt="">
+          <div><b>Jajji</b><span data-l="uz">Chaqaloq kundaligi</span><span data-l="ru">Дневник малыша</span></div>
+        </div>
+        <h1><span data-l="uz">Hammasini yodda tutish shart emas</span><span data-l="ru">Меньше держать в голове</span></h1>
+        <p class="lead"><span data-l="uz">Ovqatlantirish, uyqu, taglik va sut sogʻish bitta tasmada. Oxirgi marta qachon boʻlganini bir qarashda bilasiz.</span><span data-l="ru">Кормления, сон, подгузники и сцеживание в одной ленте. С одного взгляда видно, когда было в последний раз.</span></p>
+        <div class="soon-row"><span class="btn wait"><i></i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l9.6-10-9.6-10c-.4-.2-.9.1-.9.6zm11.9 7.9 2.8-2.9-11.6-6.6 8.8 9.5zm0 3-8.8 9.5 11.6-6.6-2.8-2.9zm3.7-5.4-3 3.1 3 3.1 3.1-1.8c.9-.5.9-1.8 0-2.4l-3.1-2z"/></svg><span data-l="uz">Tez kunda Google Play’da</span><span data-l="ru">Скоро в Google Play</span></span><span class="btn wait"><i></i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg><span data-l="uz">Tez kunda App Store’da</span><span data-l="ru">Скоро в App Store</span></span></div>
+        <p class="note"><span data-l="uz">Bepul · oʻzbek (lotin va kirill), rus va ingliz tillarida</span><span data-l="ru">Бесплатно · на узбекском (латиница и кириллица), русском и английском</span></p>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <img class="float" style="width:96px;left:4%;top:10%" src="../assets/jajji.png" alt="" >
+        <div class="phone"><div class="screen">
+          <div class="notch"></div>
+          <div class="kid"><img src="../assets/jajji.png" alt=""><div><b>Malika</b><small><span data-l="uz">3 oylik</span><span data-l="ru">3 месяца</span></small></div></div>
+          <div class="h" style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px"><span data-l="uz">Bugun</span><span data-l="ru">Сегодня</span></div>
+          <div class="ev f"><i>🍼</i><div><b><span data-l="uz">Ovqatlantirish</span><span data-l="ru">Кормление</span></b><small><span data-l="uz">15 daqiqa</span><span data-l="ru">15 минут</span></small></div><span class="t">14:20</span></div>
+          <div class="ev s"><i>🌙</i><div><b><span data-l="uz">Uyqu</span><span data-l="ru">Сон</span></b><small><span data-l="uz">1 soat 40 daq</span><span data-l="ru">1 ч 40 мин</span></small></div><span class="t">12:30</span></div>
+          <div class="ev d"><i>🧷</i><div><b><span data-l="uz">Taglik</span><span data-l="ru">Подгузник</span></b><small><span data-l="uz">hoʻl</span><span data-l="ru">мокрый</span></small></div><span class="t">12:10</span></div>
+          <div class="ev p"><i>🥛</i><div><b><span data-l="uz">Sogʻish</span><span data-l="ru">Сцеживание</span></b><small>90 <span data-l="uz">ml</span><span data-l="ru">мл</span></small></div><span class="t">10:45</span></div>
+          <div class="tiles"><span>🍼</span><span>🌙</span><span>🧷</span><span>🥛</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <p class="kicker"><span data-l="uz">Ilovada nima bor</span><span data-l="ru">Что умеет приложение</span></p>
+    <h2><span data-l="uz">Farzandingizning butun kuni bir joyda</span><span data-l="ru">Весь день малыша в одном месте</span></h2>
+    <p class="intro"><span data-l="uz">Yozish bir bosishda, kechasi ham. Ertalab tunda nima boʻlganini koʻrasiz.</span><span data-l="ru">Запись в одно касание, даже ночью. Утром видно, как прошла ночь.</span></p>
+    <div class="feats">
+<article class="feat"><div class="art " aria-hidden="true"><div class="ui"><div class="ev f" style="box-shadow:none;background:#FFF6F8"><i>🍼</i><div><b><span data-l="uz">Ovqatlantirish</span><span data-l="ru">Кормление</span></b><small><span data-l="uz">chap koʻkrak · 12 daq</span><span data-l="ru">левая грудь · 12 мин</span></small></div></div><div class="ev s" style="box-shadow:none;background:#F7F3FE;margin:0"><i>🌙</i><div><b><span data-l="uz">Uyqu</span><span data-l="ru">Сон</span></b><small><span data-l="uz">hozir uxlayapti</span><span data-l="ru">спит сейчас</span></small></div></div></div></div><div class="txt"><h3><span data-l="uz">Ovqatlantirish va uyqu</span><span data-l="ru">Кормления и сон</span></h3><p><span data-l="uz">Qachon va qancha vaqt ovqatlangani, qancha uxlagani. Oxirgi marta qachon boʻlganini darhol koʻrasiz.</span><span data-l="ru">Когда и сколько ел, сколько спал. Сразу видно, когда было в последний раз.</span></p></div></article>
+<article class="feat"><div class="art " aria-hidden="true"><div class="ui"><div class="ev d" style="box-shadow:none;background:#F2FAF5"><i>🧷</i><div><b><span data-l="uz">Taglik</span><span data-l="ru">Подгузник</span></b><small><span data-l="uz">hoʻl va iflos</span><span data-l="ru">мокрый и грязный</span></small></div></div><div class="ev p" style="box-shadow:none;background:#FFF9EF;margin:0"><i>🥛</i><div><b><span data-l="uz">Sogʻish</span><span data-l="ru">Сцеживание</span></b><small>90 <span data-l="uz">ml</span><span data-l="ru">мл</span></small></div></div></div></div><div class="txt"><h3><span data-l="uz">Taglik va sut sogʻish</span><span data-l="ru">Подгузники и сцеживание</span></h3><p><span data-l="uz">Hammasi bitta tasmada, kun boʻyicha. Shifokor soʻrasa, aniq javob berasiz.</span><span data-l="ru">Всё в одной ленте по дням. Если врач спросит, ответ будет под рукой.</span></p></div></article>
+<article class="feat"><div class="art " aria-hidden="true"><div class="moon"></div><div class="big"><span style="background:#5A3CC4">🍼</span><span style="background:#7B5BE0">🌙</span><span style="background:#2E9E6A">🧷</span><span style="background:#E8527A">🥛</span></div></div><div class="txt"><h3><span data-l="uz">Kechasi ham qulay</span><span data-l="ru">Удобно и ночью</span></h3><p><span data-l="uz">Katta tugmalar, bir qoʻl bilan bosish oson. Chaqaloq qoʻlingizda boʻlsa ham yozib qoʻyasiz.</span><span data-l="ru">Крупные кнопки, хватает одной руки. Можно записать, даже когда малыш на руках.</span></p></div></article>
+<article class="feat"><div class="art " aria-hidden="true"><div class="lock"><svg width="40" height="40" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></div></div><div class="txt"><h3><span data-l="uz">Roʻyxatdan oʻtmasdan</span><span data-l="ru">Без регистрации</span></h3><p><span data-l="uz">Internetsiz ishlaydi, yozuvlar telefoningizda saqlanadi.</span><span data-l="ru">Работает без интернета, записи хранятся на вашем телефоне.</span></p></div></article>
+<article class="feat"><div class="art " aria-hidden="true"><div class="langs"><span>Oʻzbekcha</span><span>Ўзбекча</span><span>Русский</span><span>English</span></div></div><div class="txt"><h3><span data-l="uz">Oʻz tilingizda</span><span data-l="ru">На вашем языке</span></h3><p><span data-l="uz">Oʻzbek tilida lotin va kirill yozuvida, shuningdek rus va ingliz tillarida.</span><span data-l="ru">Узбекский на латинице и кириллице, а также русский и английский.</span></p></div></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="dl">
+      <img class="deco" src="../assets/jajji.png" alt="" aria-hidden="true" style="border-radius:28px;width:120px;right:16px;top:16px">
+      <div class="head">
+        <h2><span data-l="uz">Jajji tez orada chiqadi</span><span data-l="ru">Jajji скоро выйдет</span></h2>
+        <p><span data-l="uz">Google Play va App Store’da paydo boʻlishi bilan shu yerda yuklab olish tugmalari chiqadi.</span><span data-l="ru">Как только приложение появится в Google Play и App Store, здесь будут кнопки «Скачать».</span></p>
+      </div>
+      <div class="soon-row"><span class="btn wait"><i></i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l9.6-10-9.6-10c-.4-.2-.9.1-.9.6zm11.9 7.9 2.8-2.9-11.6-6.6 8.8 9.5zm0 3-8.8 9.5 11.6-6.6-2.8-2.9zm3.7-5.4-3 3.1 3 3.1 3.1-1.8c.9-.5.9-1.8 0-2.4l-3.1-2z"/></svg><span data-l="uz">Tez kunda Google Play’da</span><span data-l="ru">Скоро в Google Play</span></span><span class="btn wait"><i></i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg><span data-l="uz">Tez kunda App Store’da</span><span data-l="ru">Скоро в App Store</span></span></div>
+      <p class="note" style="color:rgba(255,255,255,.85)"><span data-l="uz">Hozircha boshqa ilovalarimiz:</span><span data-l="ru">А пока наши другие приложения:</span>
+        <a href="../" data-keep-lang data-goatcounter-click="jajji-page-to-hub" data-goatcounter-title="Страница Jajji → главная" style="color:#fff;font-weight:800"><span data-l="uz">hammasini koʻrish</span><span data-l="ru">смотреть все</span> →</a></p>
+    </div>
+  </section>
+
+  <p class="disc"><span data-l="uz">Jajji kundalik yuritish uchun. U tashxis qoʻymaydi va shifokor oʻrnini bosmaydi.</span><span data-l="ru">Jajji нужен для записей. Он не ставит диагнозы и не заменяет врача.</span></p>
+</main>
+
+<footer class="wrap">
+  <div><span data-l="uz">Savol yoki taklif:</span><span data-l="ru">Вопрос или идея:</span> <a href="mailto:bolahavoadmin@gmail.com" data-goatcounter-click="email" data-goatcounter-title="Почта bolahavoadmin@gmail.com">bolahavoadmin@gmail.com</a></div>
+  <div class="links">
+    <a href="../" data-keep-lang><span data-l="uz">Barcha ilovalar</span><span data-l="ru">Все приложения</span></a>
+    <a href="https://oldschoolroyale.github.io/jajji-legal/uz/privacy.html" target="_blank" rel="noopener" data-l="uz" data-goatcounter-click="privacy-jajji" data-goatcounter-title="Jajji: конфиденциальность">Maxfiylik siyosati</a>
+    <a href="https://oldschoolroyale.github.io/jajji-legal/ru/privacy.html" target="_blank" rel="noopener" data-l="ru" data-goatcounter-click="privacy-jajji" data-goatcounter-title="Jajji: конфиденциальность">Конфиденциальность</a>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

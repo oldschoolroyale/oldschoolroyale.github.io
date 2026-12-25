@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MamaQuest — onalar viktorinasi · Викторины для мам</title>
+<meta name="description" content="MamaQuest: sikl, homiladorlik va bolaning birinchi yili haqida qisqa viktorinalar. Har javobdan keyin izoh, manbali maqolalar, ochko va kunlar seriyasi. Tez kunda.">
+<meta name="theme-color" content="#F4F8EE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MamaQuest — onalar viktorinasi">
+<meta property="og:description" content="Короткие викторины о цикле, беременности и первом годе малыша. Скоро в Google Play и App Store.">
+<meta property="og:image" content="https://oldschoolroyale.github.io/assets/og-mamaquest.png">
+<meta property="og:url" content="https://oldschoolroyale.github.io/mamaquest/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mamaquest.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/mamaquest.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app-page.css">
+<style>
+  :root{--c:#1F6B45;--accent:#E0A100;--ink:#17261C;--muted:#55645A;--bg:#F8FBF4;--soft:#E3F2D3;--line:#B9DCA0;--hero:radial-gradient(120% 80% at 80% 10%,#D9F0BF 0,#F4F8EE 45%,#F8FBF4 100%);--dl:linear-gradient(160deg,#1F6B45,#2E8A5A);--screen:#F4F8EE}
+  .stats{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px}
+  .task{background:#FFF3C4;border-radius:16px;padding:10px 12px;font-size:12px;font-weight:700;color:#6B5200;margin-bottom:10px}
+  .task b{display:block;font-size:13px}
+  .bar{height:6px;border-radius:4px;background:#F3E3A0;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:33%;background:#E0A100}
+  .stagec{background:var(--c);color:#fff;border-radius:16px;padding:10px 12px;font-size:11px;font-weight:700;margin-bottom:12px}
+  .stagec b{display:block;font-size:15px}
+  .path{position:relative;height:200px}
+  .node{position:absolute;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800}
+  .node.done{background:#3FA36A;color:#fff;box-shadow:0 5px 0 #2A7A4C}
+  .node.now{background:#B9E769;color:#1F4A0E;box-shadow:0 5px 0 #7FB23A;width:62px;height:62px}
+  .node.lock{background:#E1E8D7;color:#8A9A8E;box-shadow:0 5px 0 #C5CFB9}
+  .q{font-size:14px;font-weight:800;margin-bottom:8px;color:var(--ink)}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts span{border:2px solid #E1E8D7;border-radius:12px;padding:8px;font-size:11.5px;font-weight:700}
+  .opts .ok{border-color:#3FA36A;background:#F1F9E6;color:#1F6B45}
+  .exp{margin-top:8px;font-size:11.5px;font-weight:600;color:var(--muted);background:#F1F9E6;border-radius:10px;padding:7px 9px}
+  .art-row{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:12px;font-weight:700}
+  .art-row i{width:30px;height:30px;border-radius:9px;background:var(--soft);flex:none;display:grid;place-items:center;font-style:normal}
+  .art-row small{display:block;color:var(--muted);font-weight:600;font-size:10.5px}
+  .ring{width:110px;height:110px;border-radius:50%;background:conic-gradient(#3FA36A 0 100%);display:grid;place-items:center}
+  .ring span{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--c)}
+  .pills{display:flex;gap:6px;justify-content:center;margin-top:10px}
+  .pills span{background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;box-shadow:0 4px 10px rgba(31,107,69,.12)}
+  .rev{display:flex;gap:6px}
+  .rev span{flex:1;text-align:center;background:#fff;border-radius:14px;padding:10px 4px;font-size:11px;font-weight:700;color:var(--muted);box-shadow:0 4px 10px rgba(31,107,69,.1)}
+  .rev b{display:block;font-size:18px;color:var(--c)}
+  .sts{display:flex;flex-direction:column;gap:6px}
+  .sts span{background:#fff;border-radius:12px;padding:7px 10px;font-size:12px;font-weight:700;box-shadow:0 4px 10px rgba(31,107,69,.08)}
+  .sts .on{background:var(--c);color:#fff}
+</style>
+<!-- Статистика: GoatCounter (без cookies). Посещения и клики по кнопкам (data-goatcounter-click) видны на bolahavo.goatcounter.com -->
+<script data-goatcounter="https://bolahavo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <nav>
+      <a class="home" href="../" data-keep-lang>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        <span data-l="uz">Barcha ilovalar</span><span data-l="ru">Все приложения</span>
+      </a>
+      <div class="lang" role="group" aria-label="Til / Язык">
+        <button type="button" data-set="uz">UZ</button>
+        <button type="button" data-set="ru">RU</button>
+      </div>
+    </nav>
+    <div class="hero">
+      <div>
+        <div class="brand">
+          <img src="../assets/mamaquest.png" alt="">
+          <div><b>MamaQuest</b><span data-l="uz">Onalar viktorinasi</span><span data-l="ru">Викторины для мам</span></div>
+        </div>
+        <h1><span data-l="uz">Onalik haqida kuniga bir necha daqiqada</span><span data-l="ru">О материнстве за несколько минут в день</span></h1>
+        <p class="lead"><span data-l="uz">MamaQuest muhim mavzularni tushunarli izohli qisqa va samimiy viktorinalarga aylantiradi.</span><span data-l="ru">MamaQuest превращает важные темы в короткие и добрые викторины с понятными объяснениями.</span></p>
+        <div class="soon-row"><span class="btn wait"><i></i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l9.6-10-9.6-10c-.4-.2-.9.1-.9.6zm11.9 7.9 2.8-2.9-11.6-6.6 8.8 9.5zm0 3-8.8 9.5 11.6-6.6-2.8-2.9zm3.7-5.4-3 3.1 3 3.1 3.1-1.8c.9-.5.9-1.8 0-2.4l-3.1-2z"/></svg><span data-l="uz">Tez kunda Google Play’da</span><span data-l="ru">Скоро в Google Play</span></span><span class="btn wait"><i></i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg><span data-l="uz">Tez kunda App Store’da</span><span data-l="ru">Скоро в App Store</span></span></div>
+        <p class="note"><span data-l="uz">Bepul · oʻzbek, rus va ingliz tillarida · 16 yoshdan</span><span data-l="ru">Бесплатно · на узбекском, русском и английском · с 16 лет</span></p>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <img class="float" style="width:96px;right:2%;top:8%;border-radius:26px" src="../assets/mamaquest.png" alt="">
+        <div class="phone"><div class="screen">
+          <div class="notch"></div>
+          <div class="stats"><span><span data-l="uz">12-hafta</span><span data-l="ru">12 неделя</span></span><span>🔥 3 · ⭐ 250</span></div>
+          <div class="task"><b><span data-l="uz">Kun topshirigʻi</span><span data-l="ru">Задание дня</span></b><span data-l="uz">Uchta qisqa savol</span><span data-l="ru">Три коротких вопроса</span><div class="bar"><i></i></div></div>
+          <div class="stagec"><span data-l="uz">1-bosqich</span><span data-l="ru">Этап 1</span><b><span data-l="uz">Farzand kutyapman</span><span data-l="ru">Жду малыша</span></b></div>
+          <div class="path">
+            <div class="node done" style="left:30px;top:0">✓</div>
+            <div class="node now" style="left:100px;top:52px">▶</div>
+            <div class="node lock" style="left:44px;top:128px">🔒</div>
+            <div class="node lock" style="left:132px;top:150px">🏆</div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <p class="kicker"><span data-l="uz">Ilovada nima bor</span><span data-l="ru">Что умеет приложение</span></p>
+    <h2><span data-l="uz">Qadamma-qadam oʻrganing</span><span data-l="ru">Учитесь шаг за шагом</span></h2>
+    <p class="intro"><span data-l="uz">Hozir siz uchun muhim mavzudan boshlaymiz. Qolganlari ham ochiq.</span><span data-l="ru">Начнём с темы, которая важна сейчас. Остальные тоже открыты.</span></p>
+    <div class="feats">
+<article class="feat"><div class="art " aria-hidden="true"><div class="ui"><div class="h"><span data-l="uz">Bosqichingizni tanlang</span><span data-l="ru">Выберите свой этап</span></div><div class="sts"><span><span data-l="uz">Sikl va salomatlik</span><span data-l="ru">Цикл и здоровье</span></span><span class="on"><span data-l="uz">Farzand kutyapman</span><span data-l="ru">Жду малыша</span></span><span><span data-l="uz">Bolaning birinchi yili</span><span data-l="ru">Первый год малыша</span></span></div></div></div><div class="txt"><h3><span data-l="uz">Oʻz bosqichingiz</span><span data-l="ru">Свой этап</span></h3><p><span data-l="uz">Sikl va salomatlik, homiladorlikni rejalashtirish, farzand kutish yoki bolaning birinchi yili.</span><span data-l="ru">Цикл и здоровье, планирование беременности, ожидание малыша или первый год малыша.</span></p></div></article>
+<article class="feat"><div class="art " aria-hidden="true"><div class="ui"><div class="q"><span data-l="uz">UTT apparati rasmni nima yordamida oladi?</span><span data-l="ru">С помощью чего аппарат УЗИ получает картинку?</span></div><div class="opts"><span><span data-l="uz">Rentgen</span><span data-l="ru">Рентген</span></span><span class="ok"><span data-l="uz">Tovush toʻlqinlari</span><span data-l="ru">Звуковые волны</span></span></div><div class="exp"><span data-l="uz">Toʻgʻri! UTT xavfsiz tovush toʻlqinlaridan foydalanadi.</span><span data-l="ru">Верно! УЗИ работает на безопасных звуковых волнах.</span></div></div></div><div class="txt"><h3><span data-l="uz">Har javobdan keyin izoh</span><span data-l="ru">Объяснение после каждого ответа</span></h3><p><span data-l="uz">Qisqa va samimiy savollar. Xato qilsangiz ham, nima uchun ekanini darhol bilib olasiz.</span><span data-l="ru">Короткие и добрые вопросы. Даже при ошибке сразу понятно, почему.</span></p></div></article>
+<article class="feat"><div class="art " aria-hidden="true"><div class="ui"><div class="h"><span data-l="uz">Maqolalar</span><span data-l="ru">Статьи</span></div><div class="art-row"><i>🤰</i><div><span data-l="uz">Homiladorlik: kutilmaydigan belgilar</span><span data-l="ru">Беременность: признаки, с которыми не ждут</span><small><span data-l="uz">2 daqiqa</span><span data-l="ru">2 мин</span></small></div></div><div class="art-row"><i>🥗</i><div><span data-l="uz">Homiladorlikda ovqatlanish</span><span data-l="ru">Еда при беременности</span><small><span data-l="uz">2 daqiqa</span><span data-l="ru">2 мин</span></small></div></div></div></div><div class="txt"><h3><span data-l="uz">Manbali maqolalar</span><span data-l="ru">Статьи с источниками</span></h3><p><span data-l="uz">Qisqa maqolalar va homiladorlikdagi muhim belgilar roʻyxati doim qoʻl ostida.</span><span data-l="ru">Короткие статьи и «Важные признаки» при беременности всегда под рукой.</span></p></div></article>
+<article class="feat"><div class="art " aria-hidden="true"><div><div class="ring" style="margin:0 auto"><span>5/5</span></div><div class="pills"><span>⭐ +250</span><span>🔥 <span data-l="uz">Seriya: 3</span><span data-l="ru">Серия: 3</span></span></div></div></div><div class="txt"><h3><span data-l="uz">Ochko va kunlar seriyasi</span><span data-l="ru">Очки и серия дней</span></h3><p><span data-l="uz">Toʻgʻri javoblar uchun ochko toʻplang va yangi darajalarga koʻtariling. Bir kun oʻtkazsangiz, muzlatish yordam beradi.</span><span data-l="ru">Получайте очки за верные ответы и растите по рангам. Пропустили день, выручит заморозка.</span></p></div></article>
+<article class="feat"><div class="art " aria-hidden="true"><div class="ui"><div class="h"><span data-l="uz">Xatolar ustida ishlash</span><span data-l="ru">Работа над ошибками</span></div><div class="rev"><span><b>1</b><span data-l="uz">kun</span><span data-l="ru">день</span></span><span><b>3</b><span data-l="uz">kun</span><span data-l="ru">дня</span></span><span><b>7</b><span data-l="uz">kun</span><span data-l="ru">дней</span></span></div></div></div><div class="txt"><h3><span data-l="uz">Xatolar qaytadi</span><span data-l="ru">Ошибки возвращаются</span></h3><p><span data-l="uz">Notoʻgʻri javob berilgan savollar 1, 3 va 7 kundan keyin yana chiqadi, shunda bilim yodda qoladi.</span><span data-l="ru">Вопросы с ошибками вернутся через 1, 3 и 7 дней, чтобы знания закрепились.</span></p></div></article>
+<article class="feat"><div class="art " aria-hidden="true"><div class="ui" style="text-align:center"><svg width="40" height="40" viewBox="0 0 24 24" style="margin:0 auto 6px;display:block"><path fill="#1F6B45" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg><div class="h" style="margin:0"><span data-l="uz">Maʼlumotlar telefonda</span><span data-l="ru">Данные на телефоне</span></div></div></div><div class="txt"><h3><span data-l="uz">Maʼlumotlaringiz sizda</span><span data-l="ru">Ваши данные у вас</span></h3><p><span data-l="uz">Bosqich va homiladorlik haftasi telefonda saqlanadi, ularni hech kimga bermaymiz. Maʼlumotlarni sozlamalarda oʻchirish mumkin.</span><span data-l="ru">Этап и срок хранятся на телефоне, мы никому их не передаём. Данные можно удалить в настройках.</span></p></div></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="dl">
+      <img class="deco" src="../assets/mamaquest.png" alt="" aria-hidden="true" style="border-radius:28px;width:120px;right:16px;top:16px">
+      <div class="head">
+        <h2><span data-l="uz">MamaQuest tez orada chiqadi</span><span data-l="ru">MamaQuest скоро выйдет</span></h2>
+        <p><span data-l="uz">Google Play va App Store’da paydo boʻlishi bilan shu yerda yuklab olish tugmalari chiqadi.</span><span data-l="ru">Как только приложение появится в Google Play и App Store, здесь будут кнопки «Скачать».</span></p>
+      </div>
+      <div class="soon-row"><span class="btn wait"><i></i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l9.6-10-9.6-10c-.4-.2-.9.1-.9.6zm11.9 7.9 2.8-2.9-11.6-6.6 8.8 9.5zm0 3-8.8 9.5 11.6-6.6-2.8-2.9zm3.7-5.4-3 3.1 3 3.1 3.1-1.8c.9-.5.9-1.8 0-2.4l-3.1-2z"/></svg><span data-l="uz">Tez kunda Google Play’da</span><span data-l="ru">Скоро в Google Play</span></span><span class="btn wait"><i></i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg><span data-l="uz">Tez kunda App Store’da</span><span data-l="ru">Скоро в App Store</span></span></div>
+      <p class="note" style="color:rgba(255,255,255,.85)"><span data-l="uz">Hozircha boshqa ilovalarimiz:</span><span data-l="ru">А пока наши другие приложения:</span>
+        <a href="../" data-keep-lang data-goatcounter-click="mamaquest-page-to-hub" data-goatcounter-title="Страница MamaQuest → главная" style="color:#fff;font-weight:800"><span data-l="uz">hammasini koʻrish</span><span data-l="ru">смотреть все</span> →</a></p>
+    </div>
+  </section>
+
+  <p class="disc"><span data-l="uz">MamaQuest oʻrganish uchun yaratilgan. U tibbiy vosita emas, tashxis qoʻymaydi va shifokor oʻrnini bosmaydi. Biror narsa bezovta qilsa, shifokorga murojaat qiling.</span><span data-l="ru">MamaQuest создан для обучения. Это не медицинское изделие: приложение не ставит диагноз и не заменяет врача. Если что-то беспокоит, обратитесь к врачу.</span></p>
+</main>
+
+<footer class="wrap">
+  <div><span data-l="uz">Savol yoki taklif:</span><span data-l="ru">Вопрос или идея:</span> <a href="mailto:bolahavoadmin@gmail.com" data-goatcounter-click="email" data-goatcounter-title="Почта bolahavoadmin@gmail.com">bolahavoadmin@gmail.com</a></div>
+  <div class="links">
+    <a href="../" data-keep-lang><span data-l="uz">Barcha ilovalar</span><span data-l="ru">Все приложения</span></a>
+    <a href="https://mamaquest-54a94.web.app/privacy" target="_blank" rel="noopener" data-goatcounter-click="privacy-mamaquest" data-goatcounter-title="MamaQuest: конфиденциальность"><span data-l="uz">Maxfiylik siyosati</span><span data-l="ru">Конфиденциальность</span></a>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
